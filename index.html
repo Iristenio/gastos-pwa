@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gastos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#0f9d6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gastos">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Gastos</h1>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-button" data-tab="lancar" role="tab" aria-selected="true">Lançar</button>
+    <button type="button" class="tab-button" data-tab="historico" role="tab" aria-selected="false">Histórico</button>
+  </nav>
+
+  <main>
+    <section id="tab-lancar" class="tab-panel" role="tabpanel">
+      <form id="form-lancamento">
+        <label for="valor">Valor</label>
+        <input type="number" id="valor" name="valor" inputmode="decimal" step="0.01" min="0" placeholder="0,00" required>
+
+        <fieldset class="categorias">
+          <legend>Categoria</legend>
+
+          <input type="radio" id="cat-lanches" name="categoria" value="Lanches" required>
+          <label for="cat-lanches" class="chip">Lanches</label>
+
+          <input type="radio" id="cat-mercantil" name="categoria" value="Mercantil">
+          <label for="cat-mercantil" class="chip">Mercantil</label>
+
+          <input type="radio" id="cat-transporte" name="categoria" value="Transporte">
+          <label for="cat-transporte" class="chip">Transporte</label>
+
+          <input type="radio" id="cat-moradia" name="categoria" value="Moradia">
+          <label for="cat-moradia" class="chip">Moradia</label>
+
+          <input type="radio" id="cat-saude" name="categoria" value="Saúde">
+          <label for="cat-saude" class="chip">Saúde</label>
+
+          <input type="radio" id="cat-lazer" name="categoria" value="Lazer">
+          <label for="cat-lazer" class="chip">Lazer</label>
+
+          <input type="radio" id="cat-educacao" name="categoria" value="Educação">
+          <label for="cat-educacao" class="chip">Educação</label>
+
+          <input type="radio" id="cat-outros" name="categoria" value="Outros">
+          <label for="cat-outros" class="chip">Outros</label>
+        </fieldset>
+
+        <label for="descricao">Descrição (opcional)</label>
+        <input type="text" id="descricao" name="descricao" placeholder="Ex: mercado do mês">
+
+        <label for="data">Data</label>
+        <input type="date" id="data" name="data" required>
+
+        <button type="submit" class="btn-salvar">Salvar</button>
+      </form>
+    </section>
+
+    <section id="tab-historico" class="tab-panel" hidden role="tabpanel">
+      <ul id="lista-historico" class="lista-historico"></ul>
+      <p id="historico-vazio" class="estado-vazio">Nenhum lançamento ainda.</p>
+    </section>
+  </main>
+
+  <script src="js/db.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

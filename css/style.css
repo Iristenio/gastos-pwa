@@ -1,0 +1,238 @@
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1c1e21;
+  --color-text-muted: #6b7280;
+  --color-primary: #0f9d6b;
+  --color-primary-text: #ffffff;
+  --color-border: #e1e4e8;
+  --color-danger: #d64545;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #14161a;
+    --color-surface: #1e2126;
+    --color-text: #f0f1f3;
+    --color-text-muted: #9aa0aa;
+    --color-primary: #2fbf85;
+    --color-primary-text: #0b0d10;
+    --color-border: #2c2f36;
+    --color-danger: #ef6b6b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-header {
+  padding: 20px 16px 8px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-button[aria-selected="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+#form-lancamento {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#form-lancamento label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 10px;
+}
+
+#form-lancamento input[type="number"],
+#form-lancamento input[type="text"],
+#form-lancamento input[type="date"] {
+  font-size: 1.1rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  width: 100%;
+}
+
+#valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.categorias {
+  border: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categorias legend {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.categorias input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chip {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.categorias input[type="radio"]:checked + .chip {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.categorias input[type="radio"]:focus-visible + .chip {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-salvar {
+  margin-top: 20px;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-salvar:active {
+  opacity: 0.85;
+}
+
+.lista-historico {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-historico li {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.historico-linha1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 1.05rem;
+}
+
+.historico-linha2 {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.historico-acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.historico-acoes button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.historico-acoes .btn-excluir {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.estado-vazio {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-top: 32px;
+}
